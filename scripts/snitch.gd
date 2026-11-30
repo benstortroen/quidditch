@@ -10,6 +10,9 @@ var clearance: float = 0.5 # extra ray length past the target, keeps snitch off 
 func _ready() -> void:
 	# flap wings always
 	animation_player.play("flap_wings")
+	
+func _on_grab():
+	GameState.add_points(150)
 
 
 # small radius timer

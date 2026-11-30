@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="1_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cmdd37xjk3qfs" path="res://scenes/quidditch_pitch.tscn" id="2_tefeu"]
+[ext_resource type="PackedScene" uid="uid://c3ov5oqa3s6rr" path="res://models/Scoreboard/Scoreboard.gltf" id="3_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://bx6qg8afotdvb" path="res://scenes/player.tscn" id="3_tipki"]
 [ext_resource type="PackedScene" uid="uid://8t3k6lyo6krf" path="res://scenes/broomstick.tscn" id="4_85g3d"]
+[ext_resource type="Script" uid="uid://c8dc2ei71ymim" path="res://scenes/scoreboard_text.gd" id="4_tipki"]
 [ext_resource type="PackedScene" uid="uid://cfx3xxnp23utq" path="res://scenes/snitch.tscn" id="5_choun"]
 [ext_resource type="AudioStream" uid="uid://bf6yr47crxubs" path="res://audio/ambience.mp3" id="6_ya4ey"]
 
@@ -22,10 +24,6 @@ glow_enabled = true
 [sub_resource type="BoxShape3D" id="BoxShape3D_k5fmg"]
 size = Vector3(10000, 1, 10000)
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_k5fmg"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_k5fmg"]
-
 [sub_resource type="BoxMesh" id="BoxMesh_7mycd"]
 
 [node name="Main" type="Node3D" unique_id=854992031]
@@ -43,29 +41,29 @@ shadow_enabled = true
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
-[node name="quidditch_pitch" parent="Quidditch Pitch" unique_id=965207765 instance=ExtResource("2_tefeu")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 7.345, 0)
-
 [node name="Floor" type="StaticBody3D" parent="Quidditch Pitch" unique_id=358204120]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Quidditch Pitch/Floor" unique_id=1208511395]
 shape = SubResource("BoxShape3D_k5fmg")
+
+[node name="quidditch_pitch" parent="Quidditch Pitch" unique_id=965207765 instance=ExtResource("2_tefeu")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 7.345, 0)
+
+[node name="Scoreboard" parent="Quidditch Pitch" unique_id=1884128148 instance=ExtResource("3_o6xl0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15508604, 0, -30)
+
+[node name="Label3D" type="Label3D" parent="Quidditch Pitch/Scoreboard" unique_id=526009926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.543676, 0.50170135)
+pixel_size = 0.2
+text = "000
+"
+script = ExtResource("4_tipki")
 
 [node name="XROrigin3D" parent="." unique_id=599333959 instance=ExtResource("3_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8928753, 0)
 
 [node name="Broomstick" parent="." unique_id=476937518 instance=ExtResource("4_85g3d")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 1, -5)
-
-[node name="Ball" type="RigidBody3D" parent="." unique_id=996385751]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.94205, 5.2423105, 0)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=31061574]
-shape = SubResource("SphereShape3D_k5fmg")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=594627945]
-mesh = SubResource("SphereMesh_k5fmg")
 
 [node name="Snitch" parent="." unique_id=1956509821 instance=ExtResource("5_choun")]
 transform = Transform3D(-0.40362886, 0, 0.9149228, 0, 1, 0, -0.9149228, 0, -0.40362886, -0.41375637, 1.0367808, -3.3641143)
