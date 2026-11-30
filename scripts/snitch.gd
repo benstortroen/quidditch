@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var body: MeshInstance3D = $Body
+@export var debug: bool = false
 
 
 # jitter
@@ -25,6 +26,9 @@ func _ready() -> void:
 # small radius timer
 # snitch body goes to new position within a small radius
 func _on_timer_timeout() -> void:
+	# prevent movement during debug mode
+	if debug: return
+	
 	# try a few random spots; take the first one with a clear path
 	for i in max_attempts:
 		var x = randf_range(-small_radius, small_radius)
@@ -40,6 +44,9 @@ func _on_timer_timeout() -> void:
 # TODO: big radius timer
 # snitch rig goes to new position within the bounds of the arena
 func _on_roam_timer_timeout() -> void:
+	# prevent movement during debug mode
+	if debug: return
+	
 	# Only attempt to move a reasonable amount of times
 	for i in max_attempts:
 		# find new position from bounding shape

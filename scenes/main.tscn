@@ -28,7 +28,7 @@ size = Vector3(10000, 1, 10000)
 size = Vector3(18.413574, 10.542633, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_85g3d"]
-size = Vector3(97.78934, 40.7677, 57.83539)
+size = Vector3(97.78934, 39.195374, 57.83539)
 
 [node name="Main" type="Node3D" unique_id=854992031]
 
@@ -70,7 +70,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02758789, 9.33934, 0)
 shape = SubResource("BoxShape3D_tipki")
 
 [node name="SnitchBounds" type="CollisionShape3D" parent="Quidditch Pitch" unique_id=1662899011]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34480286, 19.88385, 0.31143188)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34480286, 20.670013, 0.31143188)
 shape = SubResource("BoxShape3D_85g3d")
 
 [node name="XROrigin3D" parent="." unique_id=599333959 instance=ExtResource("3_tipki")]
