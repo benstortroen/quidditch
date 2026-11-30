@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cfx3xxnp23utq"]
+
+[ext_resource type="PackedScene" uid="uid://bf6qaiyx277p8" path="res://models/snitch/snitch.blend" id="1_b74w2"]
+[ext_resource type="Script" uid="uid://c68ggf3d3dhkw" path="res://snitch.gd" id="2_eeib7"]
+
+[sub_resource type="Animation" id="Animation_b74w2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/WingL:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/WingR:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_eeib7"]
+resource_name = "flap_wings"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/WingL:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.43633232, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/WingR:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.43633232, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iqije"]
+_data = {
+&"RESET": SubResource("Animation_b74w2"),
+&"flap_wings": SubResource("Animation_eeib7")
+}
+
+[node name="Snitch" unique_id=1956509821 instance=ExtResource("1_b74w2")]
+script = ExtResource("2_eeib7")
+
+[node name="WingL" parent="Body" parent_id_path=PackedInt32Array(1204826770) index="0" unique_id=822915096]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -1.067883, 2.8663764, -1.9610919)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=151176361]
+libraries/ = SubResource("AnimationLibrary_iqije")
+speed_scale = 10.0
+
+[node name="Timer" type="Timer" parent="." index="2" unique_id=2043829990]
+wait_time = 2.5
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

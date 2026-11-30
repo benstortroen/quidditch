@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bx6qg8afotdvb" path="res://player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://8t3k6lyo6krf" path="res://broomstick.tscn" id="4_1bvp3"]
 [ext_resource type="AudioStream" uid="uid://bf6yr47crxubs" path="res://ambience.mp3" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cfx3xxnp23utq" path="res://snitch.tscn" id="7_272bh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -63,6 +64,9 @@ shape = SubResource("SphereShape3D_k5fmg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=594627945]
 mesh = SubResource("SphereMesh_k5fmg")
+
+[node name="Snitch" parent="." unique_id=1956509821 instance=ExtResource("7_272bh")]
+transform = Transform3D(-0.40362886, 0, 0.9149228, 0, 1, 0, -0.9149228, 0, -0.40362886, -0.41375637, 1.0367808, -3.3641143)
 
 [node name="AmbientSFX" type="AudioStreamPlayer3D" parent="." unique_id=1952768400]
 stream = ExtResource("5_lquwl")
