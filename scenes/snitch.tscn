@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bf6qaiyx277p8" path="res://models/snitch/snitch.blend" id="1_b74w2"]
 [ext_resource type="Script" uid="uid://c68ggf3d3dhkw" path="res://scripts/snitch.gd" id="2_eeib7"]
+[ext_resource type="Script" uid="uid://c82b5icdhw3ak" path="res://scenes/capture_script.gd" id="3_desmj"]
 
 [sub_resource type="Animation" id="Animation_b74w2"]
 length = 0.001
@@ -67,15 +68,25 @@ _data = {
 [node name="Snitch" unique_id=1956509821 instance=ExtResource("1_b74w2")]
 script = ExtResource("2_eeib7")
 
+[node name="CaptureScript" type="Node3D" parent="." index="0" unique_id=732649447 node_paths=PackedStringArray("snitch_body")]
+script = ExtResource("3_desmj")
+snitch_body = NodePath("../Body")
+
 [node name="WingL" parent="Body" parent_id_path=PackedInt32Array(1204826770) index="0" unique_id=822915096]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -1.067883, 2.8663764, -1.9610919)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=151176361]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=151176361]
 libraries/ = SubResource("AnimationLibrary_iqije")
 speed_scale = 10.0
 
-[node name="Timer" type="Timer" parent="." index="2" unique_id=2043829990]
+[node name="Timer" type="Timer" parent="." index="3" unique_id=2043829990]
 wait_time = 2.5
 autostart = true
 
+[node name="RoamTimer" type="Timer" parent="." index="4" unique_id=734142893]
+wait_time = 7.5
+one_shot = true
+autostart = true
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="RoamTimer" to="." method="_on_roam_timer_timeout"]

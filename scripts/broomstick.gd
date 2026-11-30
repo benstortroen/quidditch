@@ -33,6 +33,7 @@ func _ready():
 func _on_button_pressed(action: String) -> void:
 	print("pressed ", action)
 	# XR SIMULATOR
+	# Q/E: left/right hand
 	# 1: "by_button"
 	# 2: "ax_button"
 	

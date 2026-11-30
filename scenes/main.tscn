@@ -24,7 +24,11 @@ glow_enabled = true
 [sub_resource type="BoxShape3D" id="BoxShape3D_k5fmg"]
 size = Vector3(10000, 1, 10000)
 
-[sub_resource type="BoxMesh" id="BoxMesh_7mycd"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_tipki"]
+size = Vector3(18.413574, 10.542633, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_85g3d"]
+size = Vector3(97.78934, 40.7677, 57.83539)
 
 [node name="Main" type="Node3D" unique_id=854992031]
 
@@ -55,9 +59,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15508604, 0, -30)
 [node name="Label3D" type="Label3D" parent="Quidditch Pitch/Scoreboard" unique_id=526009926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.543676, 0.50170135)
 pixel_size = 0.2
-text = "000
+text = "150
 "
 script = ExtResource("4_tipki")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Quidditch Pitch/Scoreboard" unique_id=1554313053]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Quidditch Pitch/Scoreboard/StaticBody3D" unique_id=315450135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02758789, 9.33934, 0)
+shape = SubResource("BoxShape3D_tipki")
+
+[node name="SnitchBounds" type="CollisionShape3D" parent="Quidditch Pitch" unique_id=1662899011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34480286, 19.88385, 0.31143188)
+shape = SubResource("BoxShape3D_85g3d")
 
 [node name="XROrigin3D" parent="." unique_id=599333959 instance=ExtResource("3_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8928753, 0)
@@ -65,14 +79,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8928753, 0)
 [node name="Broomstick" parent="." unique_id=476937518 instance=ExtResource("4_85g3d")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 1, -5)
 
-[node name="Snitch" parent="." unique_id=1956509821 instance=ExtResource("5_choun")]
+[node name="Snitch" parent="." unique_id=1956509821 node_paths=PackedStringArray("bounds_shape") instance=ExtResource("5_choun")]
 transform = Transform3D(-0.40362886, 0, 0.9149228, 0, 1, 0, -0.9149228, 0, -0.40362886, -0.41375637, 1.0367808, -3.3641143)
+bounds_shape = NodePath("../Quidditch Pitch/SnitchBounds")
 
 [node name="AmbientSFX" type="AudioStreamPlayer3D" parent="." unique_id=1952768400]
 stream = ExtResource("6_ya4ey")
 attenuation_model = 3
 autoplay = true
 parameters/looping = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=658455065]
-mesh = SubResource("BoxMesh_7mycd")
