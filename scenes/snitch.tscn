@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cfx3xxnp23utq"]
 
 [ext_resource type="PackedScene" uid="uid://bf6qaiyx277p8" path="res://models/snitch/snitch.blend" id="1_b74w2"]
-[ext_resource type="Script" uid="uid://c68ggf3d3dhkw" path="res://snitch.gd" id="2_eeib7"]
+[ext_resource type="Script" uid="uid://c68ggf3d3dhkw" path="res://scripts/snitch.gd" id="2_eeib7"]
 
 [sub_resource type="Animation" id="Animation_b74w2"]
 length = 0.001

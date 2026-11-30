@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dng6cuhstaw3l"]
 
-[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://b7ngbssd8ye2g" path="res://models/quidditch-pitch/quidditch_pitch.blend" id="1_h2yge"]
-[ext_resource type="PackedScene" uid="uid://bx6qg8afotdvb" path="res://player.tscn" id="2_h2yge"]
-[ext_resource type="PackedScene" uid="uid://8t3k6lyo6krf" path="res://broomstick.tscn" id="4_1bvp3"]
-[ext_resource type="AudioStream" uid="uid://bf6yr47crxubs" path="res://ambience.mp3" id="5_lquwl"]
-[ext_resource type="PackedScene" uid="uid://cfx3xxnp23utq" path="res://snitch.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="1_tefeu"]
+[ext_resource type="PackedScene" uid="uid://cmdd37xjk3qfs" path="res://scenes/quidditch_pitch.tscn" id="2_tefeu"]
+[ext_resource type="PackedScene" uid="uid://bx6qg8afotdvb" path="res://scenes/player.tscn" id="3_tipki"]
+[ext_resource type="PackedScene" uid="uid://8t3k6lyo6krf" path="res://scenes/broomstick.tscn" id="4_85g3d"]
+[ext_resource type="PackedScene" uid="uid://cfx3xxnp23utq" path="res://scenes/snitch.tscn" id="5_choun"]
+[ext_resource type="AudioStream" uid="uid://bf6yr47crxubs" path="res://audio/ambience.mp3" id="6_ya4ey"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -26,6 +26,8 @@ size = Vector3(10000, 1, 10000)
 
 [sub_resource type="SphereMesh" id="SphereMesh_k5fmg"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_7mycd"]
+
 [node name="Main" type="Node3D" unique_id=854992031]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=384671755]
@@ -35,24 +37,24 @@ environment = SubResource("Environment_1bvp3")
 transform = Transform3D(-0.8660254, -0.43301278, 0.24999999, 0.40456772, -0.3130403, 0.85926175, -0.29381123, 0.8452844, 0.44628376, 0, 0, 0)
 shadow_enabled = true
 
-[node name="StartXR" parent="." unique_id=1647052892 instance=ExtResource("1_0xm2m")]
+[node name="StartXR" parent="." unique_id=1647052892 instance=ExtResource("1_tefeu")]
 
 [node name="Quidditch Pitch" type="Node3D" parent="." unique_id=480143268]
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
-[node name="quidditch_pitch" parent="Quidditch Pitch" unique_id=929583728 instance=ExtResource("1_h2yge")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 7.3446774, 0)
+[node name="quidditch_pitch" parent="Quidditch Pitch" unique_id=965207765 instance=ExtResource("2_tefeu")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 7.345, 0)
 
 [node name="Floor" type="StaticBody3D" parent="Quidditch Pitch" unique_id=358204120]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Quidditch Pitch/Floor" unique_id=1208511395]
 shape = SubResource("BoxShape3D_k5fmg")
 
-[node name="XROrigin3D" parent="." unique_id=599333959 instance=ExtResource("2_h2yge")]
+[node name="XROrigin3D" parent="." unique_id=599333959 instance=ExtResource("3_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8928753, 0)
 
-[node name="Broomstick" parent="." unique_id=476937518 instance=ExtResource("4_1bvp3")]
+[node name="Broomstick" parent="." unique_id=476937518 instance=ExtResource("4_85g3d")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 1, -5)
 
 [node name="Ball" type="RigidBody3D" parent="." unique_id=996385751]
@@ -65,11 +67,14 @@ shape = SubResource("SphereShape3D_k5fmg")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=594627945]
 mesh = SubResource("SphereMesh_k5fmg")
 
-[node name="Snitch" parent="." unique_id=1956509821 instance=ExtResource("7_272bh")]
+[node name="Snitch" parent="." unique_id=1956509821 instance=ExtResource("5_choun")]
 transform = Transform3D(-0.40362886, 0, 0.9149228, 0, 1, 0, -0.9149228, 0, -0.40362886, -0.41375637, 1.0367808, -3.3641143)
 
 [node name="AmbientSFX" type="AudioStreamPlayer3D" parent="." unique_id=1952768400]
-stream = ExtResource("5_lquwl")
+stream = ExtResource("6_ya4ey")
 attenuation_model = 3
 autoplay = true
 parameters/looping = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=658455065]
+mesh = SubResource("BoxMesh_7mycd")

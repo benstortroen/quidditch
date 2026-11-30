@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://8t3k6lyo6krf"]
 
-[ext_resource type="Script" uid="uid://dhl7bgvcyjl24" path="res://broomstick.gd" id="1_behhg"]
-[ext_resource type="PackedScene" uid="uid://2ag5kcylgjrl" path="res://models/firebolt/firebolt.blend" id="1_f061u"]
-[ext_resource type="AudioStream" uid="uid://dhaivahafutq0" path="res://wind.mp3" id="3_txknk"]
+[ext_resource type="Script" uid="uid://dhl7bgvcyjl24" path="res://scripts/broomstick.gd" id="1_arfis"]
+[ext_resource type="PackedScene" uid="uid://2ag5kcylgjrl" path="res://models/firebolt/firebolt.blend" id="2_leix1"]
+[ext_resource type="AudioStream" uid="uid://dhaivahafutq0" path="res://audio/wind.mp3" id="3_bjoeg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k5fmg"]
 radius = 0.18945313
@@ -10,13 +10,13 @@ height = 1.7543945
 
 [node name="Broomstick" type="CharacterBody3D" unique_id=2069245268 groups=["broomstick"]]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
-script = ExtResource("1_behhg")
+script = ExtResource("1_arfis")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1873802946]
 transform = Transform3D(0.99999994, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -7.450581e-09, 0.008362532, -1.6537675)
 shape = SubResource("CapsuleShape3D_k5fmg")
 
-[node name="FireboltModel" parent="." unique_id=836513911 instance=ExtResource("1_f061u")]
+[node name="FireboltModel" parent="." unique_id=836513911 instance=ExtResource("2_leix1")]
 transform = Transform3D(0.9984407, 0.013787856, -0.054091915, 0, 0.9690157, 0.24699901, 0.0558215, -0.24661388, 0.9675048, 0, -0.22780833, 0)
 
 [node name="GroundRay" type="RayCast3D" parent="." unique_id=1509243676]
@@ -32,7 +32,7 @@ transform = Transform3D(0.99999994, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e
 shape = SubResource("CapsuleShape3D_k5fmg")
 
 [node name="WindSFX" type="AudioStreamPlayer3D" parent="." unique_id=66069309]
-stream = ExtResource("3_txknk")
+stream = ExtResource("3_bjoeg")
 autoplay = true
 parameters/looping = true
 
