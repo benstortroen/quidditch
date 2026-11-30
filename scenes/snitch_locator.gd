@@ -12,6 +12,8 @@ extends Node3D
 func _ready() -> void:
 	# connect controller input
 	RightHand.button_pressed.connect(_on_button_pressed)
+	
+	visible = false
 
 func _on_button_pressed(action: String):
 	match action:
@@ -20,6 +22,7 @@ func _on_button_pressed(action: String):
 		"by_button":
 			visible = !visible
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	if !snitch: return # null safeguard
 	var body = snitch.get_node("Body")
 	arrow.look_at(body.global_position, Vector3.UP, true)

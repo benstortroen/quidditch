@@ -27,13 +27,23 @@ func _on_button_pressed(action: String, hand: XRController3D) -> void:
 			try_capture(hand)
 	
 func _on_button_released(action: String, hand: XRController3D) -> void:
-	pass
+	match action:
+		"grip_click":
+			try_release(hand)
 	
 # Capture Snitch if hand that grabbed is within capture radius
 func try_capture(hand: XRController3D):
 	var distance = (hand.global_position - snitch_body.global_position).length()
 	if distance <= capture_radius:
-		capture_snitch()
+		capture_snitch(hand)
 
-func capture_snitch():
+# Release Snitch only if it's being held by the hand that let go
+func try_release(hand: XRController3D):
+	if get_parent().caught and get_parent().held_by == hand:
+		get_parent().release()
+
+func capture_snitch(hand: XRController3D):
+	if get_parent().caught:
+		return  # already caught; don't score again
 	GameState.add_points(150)
+	get_parent().catch(hand)

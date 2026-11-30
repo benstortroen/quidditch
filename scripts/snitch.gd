@@ -15,6 +15,14 @@ var clearance: float = 0.5 # extra ray length past the target, keeps snitch off 
 @onready var roam_timer: Timer = $RoamTimer
 var roam_speed: float = 15.0
 
+# capture
+var caught := false
+var held_by: XRController3D = null   # hand currently holding the snitch
+var _home_parent: Node               # where the snitch lives in the scene when free
+var _home_scale: Vector3
+var _jitter_tween: Tween
+var _roam_tween: Tween
+
 
 func _ready() -> void:
 	# flap wings animation plays
@@ -26,8 +34,8 @@ func _ready() -> void:
 # small radius timer
 # snitch body goes to new position within a small radius
 func _on_timer_timeout() -> void:
-	# prevent movement during debug mode
-	if debug: return
+	# prevent movement during debug mode or once caught
+	if debug or caught: return
 	
 	# try a few random spots; take the first one with a clear path
 	for i in max_attempts:
@@ -36,16 +44,16 @@ func _on_timer_timeout() -> void:
 		var z = randf_range(-small_radius, small_radius)
 		var new_pos = Vector3(x, y, z)
 		if _is_path_clear(body.global_position, to_global(new_pos)):
-			var tween = create_tween()
-			tween.tween_property(body, "position", new_pos, 0.5).set_trans(Tween.TRANS_CIRC)
+			_jitter_tween = create_tween()
+			_jitter_tween.tween_property(body, "position", new_pos, 0.5).set_trans(Tween.TRANS_CIRC)
 			return
 	# no clear path found this tick; stay put and try again next timeout
 
 # TODO: big radius timer
 # snitch rig goes to new position within the bounds of the arena
 func _on_roam_timer_timeout() -> void:
-	# prevent movement during debug mode
-	if debug: return
+	# prevent movement during debug mode or once caught
+	if debug or caught: return
 	
 	# Only attempt to move a reasonable amount of times
 	for i in max_attempts:
@@ -53,16 +61,57 @@ func _on_roam_timer_timeout() -> void:
 		var new_pos = _random_point_in_bounds()
 		
 		# check if snitch can move towards new position without obstruction
-		if _is_path_clear(body.global_position, to_global(new_pos)):
+		# new_pos is already in world space
+		if _is_path_clear(body.global_position, new_pos):
 			# move snitch to new positon
-			var tween = create_tween()
+			_roam_tween = create_tween()
 			var distance = (new_pos - global_position).length()
 			var duration = distance / roam_speed
-			tween.tween_property(self, "position", new_pos, duration).set_trans(Tween.TRANS_CIRC)
+			_roam_tween.tween_property(self, "global_position", new_pos, duration).set_trans(Tween.TRANS_CIRC)
 			# start next roam timer
 			roam_timer.start()
 			return
 
+
+
+# ================================================================
+# CAPTURE: stop moving and attach to the hand that caught it
+func catch(hand: XRController3D) -> void:
+	if caught:
+		return
+	caught = true
+	held_by = hand
+	_home_parent = get_parent()
+	_home_scale = scale
+
+	# stop everything that moves the snitch
+	$JitterTimer.stop()
+	roam_timer.stop()
+	if _jitter_tween: _jitter_tween.kill()
+	if _roam_tween: _roam_tween.kill()
+
+	# move into the hand
+	var snitch_marker: Node3D = hand.get_node("SnitchMarker")
+	reparent(hand, false)                # false = snap to the hand instead of keeping world transform
+	transform = snitch_marker.transform
+	body.position = Vector3.ZERO         # undo any jitter offset on the body
+
+
+# RELEASE: let go from the hand and resume flying from where it was dropped
+func release() -> void:
+	if not caught:
+		return
+
+	reparent(_home_parent, true)         # true = keep current world position (where the hand is)
+	rotation = Vector3.ZERO              # fly upright again
+	scale = _home_scale                  # undo any scale picked up from the hand marker
+
+	caught = false
+	held_by = null
+
+	# resume movement
+	$JitterTimer.start()
+	roam_timer.start()
 
 
 # CHECK IF SNITCH CAN MOVE IN DIRECTION WITHOUT INTERRUPTION

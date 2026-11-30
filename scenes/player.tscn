@@ -18,6 +18,7 @@ bottom_radius = 0.31445313
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=1160500187]
 
 [node name="SnitchLocator" type="Node3D" parent="XRCamera3D" unique_id=967921303]
+visible = false
 script = ExtResource("1_tuyoq")
 
 [node name="Arrow" type="Node3D" parent="XRCamera3D/SnitchLocator" unique_id=2003405256]
@@ -39,11 +40,20 @@ strafe = true
 
 [node name="LeftHand" parent="LeftHand" unique_id=1447271093 instance=ExtResource("2_qlg0r")]
 
+[node name="SnitchMarker" type="Marker3D" parent="LeftHand" unique_id=1770643110]
+transform = Transform3D(0.4330127, 0.25, 1.0927847e-08, -0.17677669, 0.30618617, 0.35355338, 0.17677669, -0.30618623, 0.35355338, 0.02, 0, -0.031622432)
+metadata/_edit_group_ = true
+
 [node name="RightHand" type="XRController3D" parent="." unique_id=1959373931]
+visible = false
 tracker = &"right_hand"
 
 [node name="MovementTurn" parent="RightHand" unique_id=1195044552 instance=ExtResource("4_2hs0m")]
 
 [node name="RightHand" parent="RightHand" unique_id=1286321099 instance=ExtResource("4_qlg0r")]
+
+[node name="SnitchMarker" type="Marker3D" parent="RightHand" unique_id=827762529]
+transform = Transform3D(0.4330127, -0.25, 0, 0.17677669, 0.3061862, -0.35355338, 0.17677669, 0.3061862, 0.35355338, -0.022962332, 0, -0.02492337)
+metadata/_edit_group_ = true
 
 [node name="PlayerBody" parent="." unique_id=331130683 instance=ExtResource("3_i3pqv")]
