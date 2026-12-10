@@ -92,7 +92,6 @@ func _fly(delta: float) -> void:
 	
 	# speed climbs when moving down
 	speed -= sin(rotation.x) * 200 * delta
-	print(-sin(rotation.x) * 9.8 * 20 * delta)
 	
 	# coasting: slow deceleration
 	var rate = 1.0
