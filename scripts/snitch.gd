@@ -124,6 +124,9 @@ func release() -> void:
 	caught = false
 	held_by = null
 
+	# force a roam 
+	_on_roam_timer_timeout()
+
 	# resume movement
 	$JitterTimer.start()
 	roam_timer.start()
