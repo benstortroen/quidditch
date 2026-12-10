@@ -137,6 +137,8 @@ func _fly(delta: float) -> void:
 func _calibrate_head() -> void:
 	head_offset = XRCamera.position
 	head_offset.y = 0.0
+	# snap view to look directly forward
+	XRCamera.rotation.y = 0
 
 # ==============================================================================
 # Debug timer to show relevant info
