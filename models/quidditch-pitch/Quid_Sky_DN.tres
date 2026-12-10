@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d2utyc3i8w2hs"]
+
+[ext_resource type="Texture2D" uid="uid://dyi3d73ao1b4p" path="res://models/quidditch-pitch/quidditch_pitch_Quid_Sky_DN.png" id="1_pe3mx"]
+
+[resource]
+resource_name = "Quid_Sky_DN"
+cull_mode = 2
+albedo_texture = ExtResource("1_pe3mx")
+metallic = 1.0
+roughness = 0.7763932
+metadata/_gltf_primary_texture_coord = 0

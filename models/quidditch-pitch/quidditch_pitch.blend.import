@@ -40,7 +40,185 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Bad": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/Bad.tres",
+"use_external/path": "uid://djsyhdrbb58yw"
+},
+"GrassCircle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/GrassCircle.tres",
+"use_external/path": "uid://dvggu62u6rax1"
+},
+"GrassDark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/GrassDark.tres",
+"use_external/path": "uid://cqebdnfyh5tye"
+},
+"GrassMix": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/GrassMix.tres",
+"use_external/path": "uid://cp80x27qwgiqq"
+},
+"Grassline": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/Grassline.tres",
+"use_external/path": "uid://coqt3ldvv4ra8"
+},
+"QuidGate": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/QuidGate.tres",
+"use_external/path": "uid://cqtv1irsra1qh"
+},
+"QuidGoalTex0": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/QuidGoalTex0.tres",
+"use_external/path": "uid://dbxt3x8q5p1kb"
+},
+"QuidGryff": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/QuidGryff.tres",
+"use_external/path": "uid://c78ml6i0x67tu"
+},
+"QuidHuffle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/QuidHuffle.tres",
+"use_external/path": "uid://dwse8lmb3ge0b"
+},
+"QuidNoCrowd": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/QuidNoCrowd.tres",
+"use_external/path": "uid://ijngjwlcu6ok"
+},
+"QuidRaven": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/QuidRaven.tres",
+"use_external/path": "uid://b7vbnufbmf4l1"
+},
+"QuidSlyth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/QuidSlyth.tres",
+"use_external/path": "uid://m1i7dakftja5"
+},
+"QuidTrees1": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/QuidTrees1.tres",
+"use_external/path": "uid://b7dvsyv74bb1e"
+},
+"QuidWalkway": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/QuidWalkway.tres",
+"use_external/path": "uid://1cqxpfkrhjhi"
+},
+"Quid_Sky_BK": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/Quid_Sky_BK.tres",
+"use_external/path": "uid://b1bkt7ncy02vc"
+},
+"Quid_Sky_DN": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/Quid_Sky_DN.tres",
+"use_external/path": "uid://d2utyc3i8w2hs"
+},
+"Quid_Sky_FR": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/Quid_Sky_FR.tres",
+"use_external/path": "uid://c2pgkxqqyretl"
+},
+"Quid_Sky_LF": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/Quid_Sky_LF.tres",
+"use_external/path": "uid://b10gc7xt6cvjc"
+},
+"Quid_Sky_RT": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/Quid_Sky_RT.tres",
+"use_external/path": "uid://bmuboyy4xtixa"
+},
+"Quid_Sky_UP": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/Quid_Sky_UP.tres",
+"use_external/path": "uid://bm8k4m05saigc"
+},
+"QuidditchSand": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/QuidditchSand.tres",
+"use_external/path": "uid://cir546vilowks"
+},
+"TowerBlack": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerBlack.tres",
+"use_external/path": "uid://bclnsx5a8sh6q"
+},
+"TowerBlue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerBlue.tres",
+"use_external/path": "uid://d01bn4ihmdgoe"
+},
+"TowerGeneric": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerGeneric.tres",
+"use_external/path": "uid://s3w45vulbed1"
+},
+"TowerGreen": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerGreen.tres",
+"use_external/path": "uid://cifhsittcqa51"
+},
+"TowerGryff": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerGryff.tres",
+"use_external/path": "uid://jjrfyqx7jjt5"
+},
+"TowerHuffle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerHuffle.tres",
+"use_external/path": "uid://b1scf15mx0wgu"
+},
+"TowerLtBlue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerLtBlue.tres",
+"use_external/path": "uid://dro3oxjj6jrfp"
+},
+"TowerRaven": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerRaven.tres",
+"use_external/path": "uid://dttvgjegqllso"
+},
+"TowerRed": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerRed.tres",
+"use_external/path": "uid://ci1yuxuguwoan"
+},
+"TowerSlyth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerSlyth.tres",
+"use_external/path": "uid://c1uvmhchfymoc"
+},
+"TowerWhite": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerWhite.tres",
+"use_external/path": "uid://cped8g2gudvpx"
+},
+"TowerYellow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/TowerYellow.tres",
+"use_external/path": "uid://dnu17ld7dw34p"
+},
+"Treetops": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/Treetops.tres",
+"use_external/path": "uid://bothypajiogjn"
+},
+"WoodHatch": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/quidditch-pitch/WoodHatch.tres",
+"use_external/path": "uid://dtmvuomfrgqx5"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

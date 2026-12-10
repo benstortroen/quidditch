@@ -10,7 +10,8 @@
 [ext_resource type="AudioStream" uid="uid://bf6yr47crxubs" path="res://audio/ambience.mp3" id="6_ya4ey"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+sky_top_color = Color(0.11228556, 0.4721086, 0.71438533, 1)
+sky_horizon_color = Color(0.6228275, 0.70014817, 0.56726575, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
 [sub_resource type="Sky" id="Sky_h2yge"]

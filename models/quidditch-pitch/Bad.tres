@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://djsyhdrbb58yw"]
+
+[ext_resource type="Texture2D" uid="uid://b6lp1onxf2wbp" path="res://models/quidditch-pitch/quidditch_pitch_Bad.png" id="1_3yv1y"]
+
+[resource]
+resource_name = "Bad"
+cull_mode = 2
+albedo_texture = ExtResource("1_3yv1y")
+metallic = 1.0
+roughness = 0.7763932
+metadata/_gltf_primary_texture_coord = 0

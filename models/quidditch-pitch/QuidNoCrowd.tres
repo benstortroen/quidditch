@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ijngjwlcu6ok"]
+
+[ext_resource type="Texture2D" uid="uid://ba3u68qf83n1b" path="res://models/quidditch-pitch/quidditch_pitch_QuidNoCrowd.png" id="1_muhdq"]
+
+[resource]
+resource_name = "QuidNoCrowd"
+cull_mode = 2
+albedo_texture = ExtResource("1_muhdq")
+metallic = 1.0
+roughness = 0.7763932
+metadata/_gltf_primary_texture_coord = 0

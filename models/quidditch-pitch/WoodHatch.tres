@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dtmvuomfrgqx5"]
+
+[ext_resource type="Texture2D" uid="uid://cnx0mnghbdfkn" path="res://models/quidditch-pitch/quidditch_pitch_WoodHatch.png" id="1_kb1cg"]
+
+[resource]
+resource_name = "WoodHatch"
+cull_mode = 2
+albedo_texture = ExtResource("1_kb1cg")
+metallic = 1.0
+roughness = 0.7763932
+metadata/_gltf_primary_texture_coord = 0

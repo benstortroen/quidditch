@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ci1yuxuguwoan"]
+
+[ext_resource type="Texture2D" uid="uid://cej1m7uxakgf7" path="res://models/quidditch-pitch/quidditch_pitch_TowerRed.png" id="1_7slc0"]
+
+[resource]
+resource_name = "TowerRed"
+cull_mode = 2
+albedo_texture = ExtResource("1_7slc0")
+metallic = 1.0
+roughness = 0.7763932
+metadata/_gltf_primary_texture_coord = 0
