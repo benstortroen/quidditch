@@ -38,6 +38,7 @@ auto_inner_radius = 0.5
 auto_rotation_limit = 90.0
 
 [node name="LeftHand" type="XRController3D" parent="." unique_id=1493370970]
+visible = false
 tracker = &"left_hand"
 
 [node name="MovementDirect" parent="LeftHand" unique_id=1062614907 instance=ExtResource("2_sweqy")]
@@ -57,7 +58,7 @@ tracker = &"right_hand"
 [node name="RightHand" parent="RightHand" unique_id=1286321099 instance=ExtResource("4_qlg0r")]
 
 [node name="SnitchMarker" type="Marker3D" parent="RightHand" unique_id=827762529]
-transform = Transform3D(0.4330127, -0.25, 0, 0.17677669, 0.3061862, -0.35355338, 0.17677669, 0.3061862, 0.35355338, -0.022962332, 0, -0.02492337)
+transform = Transform3D(0.15977694, 0.043221317, 0.73150736, -0.15176481, 0.73441297, -0.0102443285, -0.7168951, -0.14584047, 0.16520236, -0.02253408, 0.037860505, -0.037398238)
 metadata/_edit_group_ = true
 
 [node name="PlayerBody" parent="." unique_id=331130683 instance=ExtResource("3_i3pqv")]

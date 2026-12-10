@@ -23,6 +23,10 @@ var _home_scale: Vector3
 var _jitter_tween: Tween
 var _roam_tween: Tween
 
+# hand pose while the right hand holds the snitch
+@export var held_pose_right: XRToolsHandPoseSettings = preload("res://poses/pose_pingpong_right.tres")
+var _posed_hand: XRToolsHand = null
+
 
 func _ready() -> void:
 	# flap wings animation plays
@@ -96,11 +100,22 @@ func catch(hand: XRController3D) -> void:
 	transform = snitch_marker.transform
 	body.position = Vector3.ZERO         # undo any jitter offset on the body
 
+	# switch the right hand to the PingPong pose while holding
+	if hand.tracker == &"right_hand" and held_pose_right:
+		_posed_hand = XRTools.find_xr_child(hand, "*", "XRToolsHand") as XRToolsHand
+		if _posed_hand:
+			_posed_hand.add_pose_override(self, 0, held_pose_right)
+
 
 # RELEASE: let go from the hand and resume flying from where it was dropped
 func release() -> void:
 	if not caught:
 		return
+
+	# put the hand back to its default pose
+	if _posed_hand:
+		_posed_hand.remove_pose_override(self)
+		_posed_hand = null
 
 	reparent(_home_parent, true)         # true = keep current world position (where the hand is)
 	rotation = Vector3.ZERO              # fly upright again
